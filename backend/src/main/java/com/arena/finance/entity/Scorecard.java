@@ -24,4 +24,24 @@ public class Scorecard {
     public long getPassVotes() { return passVotes; } public void setPassVotes(long v) { this.passVotes = v; }
     public String getModeratorFeedback() { return moderatorFeedback; } public void setModeratorFeedback(String v) { this.moderatorFeedback = v; }
     public Instant getGeneratedAt() { return generatedAt; } public void setGeneratedAt(Instant v) { this.generatedAt = v; }
+
+import java.time.Instant;
+
+@Entity
+public class Scorecard {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+
+    @OneToOne(optional = false)
+    @JsonIgnore
+    public Pitch pitch;
+
+    public int audienceInvest;
+    public int audiencePass;
+    public int sentimentScore;
+    public String outcome;
+    public Instant generatedAt;
+
+    public Scorecard() {}
 }

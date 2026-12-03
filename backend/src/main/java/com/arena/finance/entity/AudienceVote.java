@@ -22,4 +22,21 @@ public class AudienceVote {
     public VoteType getVoteType() { return voteType; } public void setVoteType(VoteType v) { this.voteType = v; }
     public String getVoterId() { return voterId; } public void setVoterId(String v) { this.voterId = v; }
     public Instant getCreatedAt() { return createdAt; } public void setCreatedAt(Instant v) { this.createdAt = v; }
+
+@Entity
+public class AudienceVote {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+
+    @ManyToOne(optional = false)
+    @JsonIgnore
+    public Pitch pitch;
+
+    public String voterId;
+
+    /** INVEST | PASS */
+    public String choice;
+
+    public AudienceVote() {}
 }

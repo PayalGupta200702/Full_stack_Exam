@@ -33,4 +33,26 @@ public class Pitch {
     public Instant getCreatedAt() { return createdAt; } public void setCreatedAt(Instant v) { this.createdAt = v; }
     public List<Offer> getOffers() { return offers; } public void setOffers(List<Offer> o) { this.offers = o; }
     public List<AudienceVote> getVotes() { return votes; } public void setVotes(List<AudienceVote> v) { this.votes = v; }
+
+import java.time.Instant;
+
+@Entity
+public class Pitch {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+
+    @ManyToOne(optional = false)
+    @JsonIgnore
+    public Startup startup;
+
+    /** LIVE | ENDED | DEAL_CLOSED */
+    public String status = "LIVE";
+
+    public Instant createdAt = Instant.now();
+
+    public Instant endedAt;
+
+    public Pitch() {}
+
 }

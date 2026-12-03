@@ -20,4 +20,29 @@ public class Startup {
     public BigDecimal getAnnualRevenue() { return annualRevenue; } public void setAnnualRevenue(BigDecimal v) { this.annualRevenue = v; }
     public Long getUnitsSoldPerYear() { return unitsSoldPerYear; } public void setUnitsSoldPerYear(Long v) { this.unitsSoldPerYear = v; }
     public BigDecimal getFounderOwnershipPercent() { return founderOwnershipPercent; } public void setFounderOwnershipPercent(BigDecimal v) { this.founderOwnershipPercent = v; }
+
+import java.math.BigDecimal;
+
+@Entity
+public class Startup {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+
+    public String companyName;
+
+    @Column(precision = 19, scale = 2)
+    public BigDecimal askAmount;
+
+    @Column(precision = 19, scale = 2)
+    public BigDecimal equityOffered;
+
+    @Column(precision = 19, scale = 2)
+    public BigDecimal annualRevenue;
+
+    @Column(length = 2000)
+    public String summary;
+
+    public Startup() {}
+
 }
