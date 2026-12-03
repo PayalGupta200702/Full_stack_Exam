@@ -2,6 +2,13 @@ package com.arena;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ArenaApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(ArenaApplication.class, args);
+    }
+=======
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
