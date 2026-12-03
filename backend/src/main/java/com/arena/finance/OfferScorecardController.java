@@ -63,7 +63,7 @@ public class OfferScorecardController {
 
     // ---------- POST /api/offers/{id}/counter ----------
     @PostMapping("/offers/{id}/counter")
-    @Transactional
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public OfferDTO counter(@PathVariable Long id, @RequestBody OfferDTO req) {
         Offer o = offers.findById(id).orElseThrow(() -> notFound("Offer " + id));
         assertOpen(o);
@@ -82,7 +82,7 @@ public class OfferScorecardController {
 
     // ---------- POST /api/offers/{id}/accept ----------
     @PostMapping("/offers/{id}/accept")
-    @Transactional
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public OfferDTO accept(@PathVariable Long id) {
         Offer o = offers.findById(id).orElseThrow(() -> notFound("Offer " + id));
         assertOpen(o);
