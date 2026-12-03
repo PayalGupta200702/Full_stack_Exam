@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-investor-pitch-arena
+  datasource:
+    url: jdbc:h2:mem:arena;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+arena:
+  seed-demo-data: true   # creates one demo Startup + Pitch (id 1) on startup

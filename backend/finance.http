@@ -1,0 +1,25 @@
+### Quick manual tests (VS Code REST Client / IntelliJ HTTP client). Demo pitch id = 1 (seeded).
+
+### 1. Create equity offer
+POST http://localhost:8080/api/pitches/1/offers
+Content-Type: application/json
+
+{"offerAmount":100000,"equityPercent":10,"investorPersona":"Shark","investorNote":"strong team","expiresInSeconds":300}
+
+### 2. Create royalty offer
+POST http://localhost:8080/api/pitches/1/offers
+Content-Type: application/json
+
+{"offerType":"ROYALTY","offerAmount":50000,"royaltyMultiple":1.5,"investorPersona":"Angel"}
+
+### 3. Counter offer 1 (equity must be 0.1 - 100)
+POST http://localhost:8080/api/offers/1/counter
+Content-Type: application/json
+
+{"equityPercent":7}
+
+### 4. Accept offer 1
+POST http://localhost:8080/api/offers/1/accept
+
+### 5. Scorecard
+GET http://localhost:8080/api/pitches/1/scorecard
